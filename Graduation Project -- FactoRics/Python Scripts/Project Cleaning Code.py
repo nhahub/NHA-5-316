@@ -10,10 +10,10 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 
 
-ProcessedHourlyData = pd.read_excel(r'E:/My Data Analysis Portfolio/Grand Project/Production Raw Data.xlsx', sheet_name=0)
-DailyOperationSummary = pd.read_excel(r'E:/My Data Analysis Portfolio/Grand Project/Production Raw Data.xlsx', sheet_name=1)
-HourlyOperationBreakdown = pd.read_excel(r'E:/My Data Analysis Portfolio/Grand Project/Production Raw Data.xlsx', sheet_name=2)
-DowntimeEventLog = pd.read_excel(r'E:/My Data Analysis Portfolio/Grand Project/Production Raw Data.xlsx', sheet_name=3)
+ProcessedHourlyData = pd.read_excel(r'Production Raw Data.xlsx', sheet_name=0)
+DailyOperationSummary = pd.read_excel(r'Production Raw Data.xlsx', sheet_name=1)
+HourlyOperationBreakdown = pd.read_excel(r'Production Raw Data.xlsx', sheet_name=2)
+DowntimeEventLog = pd.read_excel(r'Production Raw Data.xlsx', sheet_name=3)
 
 #Exploring Data
 ProcessedHourlyData.info()
