@@ -101,7 +101,18 @@ print("\n--- Model 1: Baseline Daily Efficiency Evaluation ---")
 print(f"MAE: {mean_absolute_error(y_test_eff, pred_daily_efficiency):.4f}")
 print(f"R2 Score: {r2_score(y_test_eff, pred_daily_efficiency):.4f}")
 
-# 4. Model 2: Next-Day Downtime & Expected Units Forecasting
+plt.figure(figsize=(9, 4.5))
+plt.plot(range(len(y_test_eff)), y_test_eff.values * 100, marker='o', label='Actual Efficiency (%)', color='#2b5c8f')
+plt.plot(range(len(pred_daily_efficiency)), pred_daily_efficiency * 100, marker='x', linestyle='--', label='Predicted Efficiency (%)', color='#e07a5f')
+plt.title('Model 1 Evaluation: Actual vs. Predicted Efficiency', fontsize=12, fontweight='bold')
+plt.xlabel('Test Sample Index')
+plt.ylabel('Efficiency (%)')
+plt.legend()
+plt.tight_layout()
+plt.savefig('model1_efficiency_evaluation.png', dpi=300)
+plt.show()
+
+# Model 2: Next-Day Downtime & Expected Units Forecasting
 
 DailyForecastData = DailyMLMasterData.copy()
 DailyForecastData['next_day_downtime'] = DailyForecastData['logged_downtime_hours'].shift(-1)
@@ -144,6 +155,26 @@ pred_next_units = NextDayUnitsModel.predict(x_test_units)
 print("\n--- Model 2B: Expected Next-Day Units Forecast Evaluation ---")
 print(f"MAE (Units): {mean_absolute_error(y_test_units, pred_next_units):.2f}")
 
+# Plot 5: Model 2 Next-Day Downtime & Expected Units Forecast
+fig, axes = plt.subplots(2, 1, figsize=(11, 7), sharex=True)
+test_dates = DailyForecastData['date'].iloc[split_index:]
+
+axes[0].plot(test_dates, y_test_dt.values, marker='o', label='Actual Next-Day Downtime (h)', color='#2b5c8f')
+axes[0].plot(test_dates, pred_next_downtime, marker='s', linestyle='--', label='Predicted Next-Day Downtime (h)', color='#d9534f')
+axes[0].set_title('Next-Day Downtime Forecast vs. Actual', fontsize=12, fontweight='bold')
+axes[0].set_ylabel('Downtime (Hours)')
+axes[0].legend()
+
+axes[1].plot(test_dates, y_test_units.values, marker='o', label='Actual Next-Day Units Produced', color='#2a9d8f')
+axes[1].plot(test_dates, pred_next_units, marker='s', linestyle='--', label='Expected Units (Based on Predicted Downtime)', color='#f4a261')
+axes[1].set_title('Expected Next-Day Production Units Based on Forecasted Downtime', fontsize=12, fontweight='bold')
+axes[1].set_ylabel('Units / Batches Produced')
+axes[1].legend()
+
+plt.xticks(rotation=45)
+plt.tight_layout()
+plt.savefig('model2_nextday_forecast.png', dpi=300)
+plt.show()
 # 5. Model 3: Optimized Hourly Efficiency Model (Ridge + 5-Fold CV)
 HourlyMLData = pd.merge(
     HourlyOperationBreakdown,
