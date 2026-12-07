@@ -18,13 +18,13 @@ The project implements a structured end-to-end data pipeline integrating **Pytho
 
 ```mermaid
 flowchart LR
-    A[Raw Excel Data<br/>4 Production Sheets] --> B[Python OOP Cleaning<br/>01_Data_Cleaning.py]
+    A[Raw Excel Data<br/>4 Production Raw Data] --> B[Python OOP Cleaning<br/>Project Cleaning Code.py]
     B --> C[(SQL Server DB<br/>FactoRicsDB)]
-    C --> D[Master View<br/>vw_Daily_ML_Dataset]
-    D --> E[Python ML & EDA<br/>02_Analytics_and_ML.py]
-    B --> F[Power BI<br/>Operational Dashboard]
+    C --> D[SQL Processed DP for ML <br/>vw_Daily_ML_Dataset]
+    D --> E[Python ML & EDA<br/>Project EDA and ML Code.py]
+    B --> F[Power BI<br/>Project Power BI Dashboard]
     E --> F
-    E --> G[Tableau<br/>Executive Dashboard]
+    E --> G[Tableau<br/>Project Tableau Dashboard]
 ```
 
 ### 1. Data Processing & Feature Engineering (`Python`)
