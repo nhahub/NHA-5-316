@@ -114,11 +114,11 @@ Highlights daily efficiency trends, critical risk zones (`< 50%`), and product-l
 
 ```text
 NHA-5-316/
-├── 01_Datasets/               # Raw Excel file, cleaned CSVs, and ML prediction outputs
-├── 02_Python_Scripts/         # 01_Data_Cleaning.py & 02_Analytics_and_ML.py
-├── 03_SQL_Queries/            # FactoRics_Queries.sql (T-SQL schema, KPIs, and Master View)
-├── 04_Dashboards/             # Power BI (.pbix / .pdf) & Tableau (.twbx) files
-├── assets/                    # Roadmap infographic, dashboard screenshots, and EDA plots
+├── Datasets/               # Raw Excel file, cleaned CSVs, and ML prediction outputs
+├── Python Scripts/         # 01_Data_Cleaning.py & 02_Analytics_and_ML.py
+├── SQL Queries/            # FactoRics_Queries.sql (T-SQL schema, KPIs, and Master View)
+├── Dashboards/             # Power BI (.pbix / .pdf) & Tableau (.twbx) files
+├── Pics/                    # Roadmap infographic, dashboard screenshots, and EDA plots
 ├── FactoRics_Project_Proposal.pdf
 ├── FactoRics_Technical_Documentation.pdf
 └── README.md
