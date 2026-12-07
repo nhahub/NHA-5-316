@@ -1,7 +1,7 @@
 # NHA-5-316
 # 🏭 FactoRics — Industrial Downtime & Efficiency Intelligence Platform
 
-![FactoRics Project Roadmap](assets/factorics_roadmap_infographic.png)
+![FactoRics Project Roadmap](Pics/factorics_roadmap_infographic.png)
 
 ## 📌 Project Overview
 **FactoRics** is an end-to-end industrial data analytics and predictive intelligence platform designed to monitor production efficiency, diagnose unplanned downtime, and forecast operational risks in Egyptian factories. Inspired by national industrial support initiatives, the system provides an early-warning framework to identify sub-optimal performance before it escalates into severe production losses.
