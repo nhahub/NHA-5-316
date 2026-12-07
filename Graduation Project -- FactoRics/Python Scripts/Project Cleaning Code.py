@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-FactoRics - Layer 1: Data OOP Cleanning
+FactoRics - Layer 1: Data OOP Cleaning
 Author: Aisha Mohamed Kamel
+Data Source: https://zenodo.org/records/18146866
 """
 
 import pandas as pd
