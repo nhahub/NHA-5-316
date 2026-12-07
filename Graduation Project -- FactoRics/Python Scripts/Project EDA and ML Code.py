@@ -21,12 +21,12 @@ plt.rcParams['figure.dpi'] = 120
 
 # 1. Load Clean Datasets from SQL & Python Outputs
 
-DailyMLMasterData = pd.read_csv('E:/DEPI/Grand Project/FactoRics KPIs.csv')
+DailyMLMasterData = pd.read_csv('FactoRics KPIs.csv')
 DailyMLMasterData['date'] = pd.to_datetime(DailyMLMasterData['date'])
 DailyMLMasterData = DailyMLMasterData.sort_values('date').reset_index(drop=True)
 
-HourlyOperationBreakdown = pd.read_csv('E:/DEPI/Grand Project/Clean_HourlyOperationBreakdown.csv')
-ProcessedHourlyData = pd.read_csv('E:/DEPI/Grand Project/Clean_ProcessedHourlyData.csv')
+HourlyOperationBreakdown = pd.read_csv('Clean_HourlyOperationBreakdown.csv')
+ProcessedHourlyData = pd.read_csv('Clean_ProcessedHourlyData.csv')
 
 print("Master dataset loaded successfully. Shape:", DailyMLMasterData.shape)
 
